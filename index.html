@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>그로잉북스 전용 스케줄러</title>
+    <meta name="description" content="세련되고 직관적인 인터페이스의 할 일 및 메모 관리 어플리케이션입니다. 다크 모드와 실시간 검색 기능을 제공합니다.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background blurred ambient blobs -->
+    <div class="glass-bg-blur"></div>
+    <div class="glass-bg-blur-secondary"></div>
+    
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo-area">
+                <div class="logo-icon"><i data-lucide="sparkles"></i></div>
+                <h1>그로잉북스 <span class="logo-sub">전용 스케줄러</span></h1>
+            </div>
+            <div class="header-actions">
+                <div class="date-display" id="current-date-display">2026. 06. 06. 토요일</div>
+                <button class="theme-toggle-btn" id="theme-toggle-btn" aria-label="테마 변경">
+                    <i data-lucide="moon" class="theme-icon-dark"></i>
+                    <i data-lucide="sun" class="theme-icon-light"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Workspace -->
+        <main class="app-main-layout">
+            
+            <!-- Left Panel: To-Do List -->
+            <section class="panel todo-panel" aria-labelledby="todo-section-title">
+                <div class="panel-header">
+                    <div class="panel-title-area">
+                        <i data-lucide="check-square" class="panel-icon"></i>
+                        <h2 id="todo-section-title">할 일 목록</h2>
+                        <span class="badge" id="todo-count-badge">0</span>
+                    </div>
+                    <!-- Todo Filters -->
+                    <div class="todo-filters">
+                        <button class="filter-btn active" id="filter-all-btn" data-filter="all">전체</button>
+                        <button class="filter-btn" id="filter-active-btn" data-filter="active">진행 중</button>
+                        <button class="filter-btn" id="filter-completed-btn" data-filter="completed">완료</button>
+                    </div>
+                </div>
+
+                <!-- Todo Input Box -->
+                <form class="input-form" id="todo-form">
+                    <div class="input-group">
+                        <input type="text" id="todo-input" placeholder="새로운 할 일을 입력하세요..." required autocomplete="off">
+                        <div class="input-meta-controls">
+                            <!-- Due date -->
+                            <div class="meta-item">
+                                <i data-lucide="calendar" class="meta-icon"></i>
+                                <input type="date" id="todo-due-date" aria-label="마감일 지정">
+                            </div>
+                            <!-- Priority -->
+                            <div class="meta-item">
+                                <i data-lucide="flag" class="meta-icon"></i>
+                                <select id="todo-priority" aria-label="중요도 선택">
+                                    <option value="low">낮음</option>
+                                    <option value="medium" selected>보통</option>
+                                    <option value="high">높음</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button type="submit" class="submit-btn" id="todo-submit-btn" aria-label="할 일 추가">
+                            <i data-lucide="plus"></i>
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Todo List Container -->
+                <div class="list-container" id="todo-list-container">
+                    <!-- Empty State -->
+                    <div class="empty-state" id="todo-empty-state">
+                        <i data-lucide="clipboard-list" class="empty-icon"></i>
+                        <p>등록된 할 일이 없습니다.</p>
+                        <span>새로운 할 일을 추가하고 오늘 하루를 시작해 보세요!</span>
+                    </div>
+                    <ul class="todo-list" id="todo-list"></ul>
+                </div>
+            </section>
+
+            <!-- Right Panel: Memo/Notes -->
+            <section class="panel memo-panel" aria-labelledby="memo-section-title">
+                <div class="panel-header">
+                    <div class="panel-title-area">
+                        <i data-lucide="sticky-note" class="panel-icon"></i>
+                        <h2 id="memo-section-title">빠른 메모장</h2>
+                        <span class="badge" id="memo-count-badge">0</span>
+                    </div>
+                    <!-- Memo Search -->
+                    <div class="search-box">
+                        <i data-lucide="search" class="search-icon"></i>
+                        <input type="text" id="memo-search-input" placeholder="메모 검색...">
+                    </div>
+                </div>
+
+                <!-- Memo Form -->
+                <form class="input-form" id="memo-form">
+                    <div class="memo-input-group">
+                        <input type="text" id="memo-title-input" placeholder="제목 (선택사항)" class="memo-title-field" autocomplete="off">
+                        <textarea id="memo-content-input" placeholder="메모 내용을 입력하세요..." required class="memo-content-field" rows="1"></textarea>
+                        
+                        <div class="memo-controls" id="memo-form-controls">
+                            <!-- Color select picker -->
+                            <div class="color-picker-container">
+                                <span class="color-picker-label">색상:</span>
+                                <div class="color-options">
+                                    <button type="button" class="color-dot active" data-color="default" aria-label="기본 색상"></button>
+                                    <button type="button" class="color-dot" data-color="peach" aria-label="피치 색상"></button>
+                                    <button type="button" class="color-dot" data-color="mint" aria-label="민트 색상"></button>
+                                    <button type="button" class="color-dot" data-color="sky" aria-label="스카이 블루 색상"></button>
+                                    <button type="button" class="color-dot" data-color="lavender" aria-label="라벤더 색상"></button>
+                                </div>
+                            </div>
+                            <div class="memo-actions">
+                                <button type="button" id="memo-cancel-btn" class="cancel-btn">취소</button>
+                                <button type="submit" id="memo-submit-btn" class="submit-btn text-btn">저장</button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+
+                <!-- Memos Grid Container -->
+                <div class="grid-container" id="memo-grid-container">
+                    <!-- Empty State -->
+                    <div class="empty-state" id="memo-empty-state">
+                        <i data-lucide="file-edit" class="empty-icon"></i>
+                        <p>저장된 메모가 없습니다.</p>
+                        <span>생각나는 아이디어나 필요한 메모를 남겨보세요.</span>
+                    </div>
+                    <!-- Memo cards container -->
+                    <div class="memo-grid" id="memo-grid"></div>
+                </div>
+            </section>
+
+        </main>
+        
+        <footer class="app-footer">
+            <p>&copy; 2026 GrowingBooks. Designed with modern aesthetics.</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
